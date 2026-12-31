@@ -1,87 +1,77 @@
-# Getting Started with Create React App
+# ABJS Event Management UI
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React single-page interface prototype for browsing sample events. The app exposes home, login, events, event details, calendar, and create-event views through React Router. The screens are static mockups: there is no API, persistent event data, or working authentication and registration flow.
 
-## Available Scripts
+## Features in the current code
 
-In the project directory, you can run:
+- Client-side routes for `/`, `/Login`, `/Events`, `/EventPage`, `/Calendar`, and `/CreateEvent`.
+- Bootstrap-styled navigation, sample event cards, calendar entries, and form layouts.
+- A fallback page for unknown routes.
 
-### `npm start`
+The event cards and calendar entries are hard-coded placeholders. Login, register, and create buttons do not submit data. Some displayed image references point to developer-local Windows paths, so those images do not resolve on other machines.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```mermaid
+flowchart LR
+  Router --> Home[Home /]
+  Router --> Login[Login /Login]
+  Router --> Events[Events /Events]
+  Router --> Details[Event details /EventPage]
+  Router --> Calendar[Calendar /Calendar]
+  Router --> Create[Create event /CreateEvent]
+  Router --> Fallback[Unknown route / 404]
+```
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Tech stack
 
-### `npm test`
+- React 17 and Create React App (`react-scripts` 4)
+- React Router DOM 5
+- Bootstrap 5
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Project layout
 
-### `npm run build`
+```text
+src/
+  Components/   Shared navigation
+  Pages/        Home, login, event list/details, calendar, create-event, 404
+  Css/          Page stylesheets currently present in the repository
+  App.js        Router and page wiring
+  index.js      React entry point
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Prerequisites
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Node.js and npm
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Configuration
 
-### `npm run eject`
+No app-specific environment variables are used. Create React App reads `PORT` if you want to change the development server port.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Install and run
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```sh
+npm ci
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+Create React App uses port 3000 by default. To use another port in a POSIX shell:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```sh
+PORT=3101 npm start
+```
 
-## Learn More
+## Build and tests
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```sh
+npm run build
+npm test -- --watchAll=false
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+`npm test` is the Create React App/Jest test runner. The checked-in starter test still expects the default “learn react” text, which this app does not render, so it is currently stale and expected to fail.
 
-### Code Splitting
+## Current repository note
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+The current source imports `src/Css/Home.css` and `src/Css/Events.css`, but neither file is present in the repository. As checked, this prevents the app from compiling until those missing stylesheets are supplied or the imports are corrected. This README documents the routes and commands defined by the checked-in source; it does not imply that the current checkout starts successfully.
 
-### Analyzing the Bundle Size
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-
-## Images
-
-![Screenshot 2021-10-08 164311](https://user-images.githubusercontent.com/60149879/210378956-4bef4946-b650-40e4-bc20-5fc0b2f48e7a.png)
-
-![Screenshot 2021-10-08 164335](https://user-images.githubusercontent.com/60149879/210379007-1f6fe929-6939-491e-9083-1582fd043d9c.png)
-
-![Screenshot 2021-10-08 164430](https://user-images.githubusercontent.com/60149879/210379023-07d1e847-d6ac-44f6-8e37-eabbce26315d.png)
-
-![Screenshot 2021-10-08 164742](https://user-images.githubusercontent.com/60149879/210379038-479a0664-76a6-4c6a-9555-f37017a9e9d7.png)
-
-![Screenshot 2021-10-08 170504](https://user-images.githubusercontent.com/60149879/210379056-34edfe37-8b80-492b-ae04-5e745f8586dc.png)
-
-![Screenshot 2021-10-08 170554](https://user-images.githubusercontent.com/60149879/210379068-e3fb4b69-f5c7-4f50-9d34-b6eeed1618a5.png)
-
-![Screenshot 2021-10-08 170959](https://user-images.githubusercontent.com/60149879/210379084-1670f61f-9c32-4a27-8485-ed71bd6f2e0a.png)
-
+GNU General Public License version 3. See [`license`](license).
